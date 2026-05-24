@@ -1,0 +1,17 @@
+{
+  "name": "propvista",
+  "version": "1.0.0",
+  "description": "India's most complete AI-powered real estate platform",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve . -p 3000",
+    "dev": "npx serve . -p 3000 --open",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "keywords": ["real-estate", "property", "india", "ai", "proptech"],
+  "author": "PropVista",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.0.0"
+  }
+}

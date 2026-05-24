@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PropVista — Premium Real Estate</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">PropVista</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="pages/listings.html">Properties</a></li>
+      <li><a href="pages/loan.html">Loan Calculator</a></li>
+      <li><a href="pages/map.html">Map View</a></li>
+      <li><a href="pages/crm.html">CRM</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="pages/inquiry.html" class="btn-icon"><i class="fa fa-comment-dots"></i></a>
+      <a href="pages/login.html" class="btn-primary">Sign In</a>
+    </div>
+    <button class="hamburger" id="hamburger"><i class="fa fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span> India's Most Trusted Platform</div>
+    <h1 class="hero-title">Find Your <br/><em>Dream Property</em></h1>
+    <p class="hero-sub">AI-powered recommendations · PropVista manages your deal · Zero fraud guarantee</p>
+    <div class="search-box">
+      <div class="search-row">
+        <div class="search-field">
+          <i class="fa fa-map-marker-alt"></i>
+          <input type="text" placeholder="City, Area or Locality" id="searchLocation"/>
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-field">
+          <i class="fa fa-home"></i>
+          <select id="searchType">
+            <option>Property Type</option>
+            <option>Apartment</option>
+            <option>Villa</option>
+            <option>Plot</option>
+            <option>Commercial</option>
+          </select>
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-field">
+          <i class="fa fa-rupee-sign"></i>
+          <select id="searchBudget">
+            <option>Budget Range</option>
+            <option>Under ₹30L</option>
+            <option>₹30L – ₹75L</option>
+            <option>₹75L – ₹1.5Cr</option>
+            <option>Above ₹1.5Cr</option>
+          </select>
+        </div>
+        <button class="search-btn" onclick="doSearch()">
+          <i class="fa fa-search"></i> Search
+        </button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="48000">0</span><span class="stat-label">Properties</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><span class="stat-num" data-target="1200">0</span><span class="stat-label">Verified Builders</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><span class="stat-num" data-target="32">0</span><span class="stat-label">Cities</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="property-card-float card-f1">
+      <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=300&h=200&fit=crop" alt="property"/>
+      <div class="fc-info">
+        <span class="fc-badge verified">✓ Verified</span>
+        <p class="fc-name">Skyline Residences</p>
+        <p class="fc-price">₹1.2 Cr</p>
+      </div>
+    </div>
+    <div class="property-card-float card-f2">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=300&h=200&fit=crop" alt="property"/>
+      <div class="fc-info">
+        <span class="fc-badge ai">🤖 AI Pick</span>
+        <p class="fc-name">Green Valley Villa</p>
+        <p class="fc-price">₹2.8 Cr</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI RECOMMENDATION STRIP -->
+<section class="ai-strip">
+  <div class="container">
+    <div class="ai-strip-inner">
+      <div class="ai-strip-icon">🤖</div>
+      <div class="ai-strip-text">
+        <strong>AI Property Recommendations</strong>
+        <span>Based on your browsing history, we found 12 perfect matches for you</span>
+      </div>
+      <a href="pages/listings.html?ai=1" class="btn-ghost">View AI Picks →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES GRID -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">Why PropVista</p>
+      <h2 class="section-title">Everything You Need,<br/>In One Platform</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fc-large" onclick="location.href='pages/listings.html?ai=1'">
+        <div class="fc-icon" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">🤖</div>
+        <h3>AI Recommendations</h3>
+        <p>Smart property suggestions based on your preferences and search history</p>
+        <span class="fc-arrow">→</span>
+      </div>
+      <div class="feature-card" onclick="location.href='pages/loan.html'">
+        <div class="fc-icon" style="background:linear-gradient(135deg,#0ea5e9,#06b6d4)">🏦</div>
+        <h3>Loan Calculator</h3>
+        <p>Check eligibility & compare SBI, HDFC, ICICI, Axis rates instantly</p>
+        <span class="fc-arrow">→</span>
+      </div>
+      <div class="feature-card" onclick="location.href='pages/map.html'">
+        <div class="fc-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">🗺️</div>
+        <h3>Map View</h3>
+        <p>Explore properties with nearby hospitals, schools, metro & malls</p>
+        <span class="fc-arrow">→</span>
+      </div>
+      <div class="feature-card" onclick="location.href='pages/listings.html'">
+        <div class="fc-icon" style="background:linear-gradient(135deg,#10b981,#34d399)">✅</div>
+        <h3>Verified Builders</h3>
+        <p>Every builder is RERA-verified with fraud detection technology</p>
+        <span class="fc-arrow">→</span>
+      </div>
+      <div class="feature-card" onclick="location.href='pages/booking.html'">
+        <div class="fc-icon" style="background:linear-gradient(135deg,#f97316,#fb923c)">📅</div>
+        <h3>Visit Booking</h3>
+        <p>Schedule property visits at your preferred date and time</p>
+        <span class="fc-arrow">→</span>
+      </div>
+      <div class="feature-card fc-large" onclick="location.href='pages/inquiry.html'">
+        <div class="fc-icon" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">🤝</div>
+        <h3>PropVista Handles Everything</h3>
+        <p>Our experts negotiate with builders on your behalf. You never deal with builders directly — we manage the full process and earn only 2% on successful deals.</p>
+        <span class="fc-arrow">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROPERTIES -->
+<section class="properties-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">Hot Listings</p>
+      <h2 class="section-title">Featured Properties</h2>
+      <a href="pages/listings.html" class="section-link">View All →</a>
+    </div>
+    <div class="properties-grid" id="featuredProperties"></div>
+  </div>
+</section>
+
+<!-- LOAN QUICK SECTION -->
+<section class="loan-quick-section">
+  <div class="container">
+    <div class="loan-quick-inner">
+      <div class="lq-left">
+        <p class="section-tag">Instant Check</p>
+        <h2>Know Your Loan<br/>Eligibility in 30 Seconds</h2>
+        <p>Enter your monthly salary and get instant loan eligibility with top bank comparisons.</p>
+        <a href="pages/loan.html" class="btn-primary">Calculate Now →</a>
+      </div>
+      <div class="lq-right">
+        <div class="bank-compare-preview">
+          <div class="bank-row">
+            <div class="bank-logo sbi">SBI</div>
+            <div class="bank-rate">8.40%</div>
+            <div class="bank-bar"><div class="bar-fill" style="width:72%"></div></div>
+          </div>
+          <div class="bank-row active">
+            <div class="bank-logo hdfc">HDFC</div>
+            <div class="bank-rate">8.55%</div>
+            <div class="bank-bar"><div class="bar-fill" style="width:65%"></div></div>
+          </div>
+          <div class="bank-row">
+            <div class="bank-logo icici">ICICI</div>
+            <div class="bank-rate">8.75%</div>
+            <div class="bank-bar"><div class="bar-fill" style="width:58%"></div></div>
+          </div>
+          <div class="bank-row">
+            <div class="bank-logo axis">Axis</div>
+            <div class="bank-rate">8.90%</div>
+            <div class="bank-bar"><div class="bar-fill" style="width:52%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-icon">⬡</span><span class="logo-text">PropVista</span></a>
+        <p>India's most trusted AI-powered real estate platform. Find, verify, and buy your dream property.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Properties</h4>
+        <ul>
+          <li><a href="pages/listings.html">Apartments</a></li>
+          <li><a href="pages/listings.html">Villas</a></li>
+          <li><a href="pages/listings.html">Plots</a></li>
+          <li><a href="pages/listings.html">Commercial</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="pages/loan.html">Loan Calculator</a></li>
+          <li><a href="pages/map.html">Map View</a></li>
+          <li><a href="pages/booking.html">Book Visit</a></li>
+          <li><a href="pages/chat.html">Secure Chat</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 PropVista. All rights reserved. | RERA Compliant Platform</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/data.js"></script>
+</body>
+</html>
